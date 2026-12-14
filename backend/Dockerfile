@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:21-jdk-jammy AS build
 WORKDIR /workspace
 COPY mvnw ./
 COPY .mvn .mvn
@@ -7,9 +7,9 @@ RUN chmod +x mvnw && ./mvnw -B dependency:go-offline
 COPY src ./src
 RUN ./mvnw -B package -DskipTests
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
-RUN addgroup -S appuser && adduser -S appuser -G appuser
+RUN groupadd -r appuser && useradd -r -g appuser appuser
 COPY --from=build /workspace/target/*.jar /app/app.jar
 RUN chown appuser:appuser /app/app.jar
 USER appuser
