@@ -6,6 +6,7 @@ spring:
     name: todo-backend
 
 app:
+  timezone: ${APP_TIMEZONE:America/Mexico_City}
   storage:
     type: ${STORAGE_TYPE:in-memory}
   cors:
