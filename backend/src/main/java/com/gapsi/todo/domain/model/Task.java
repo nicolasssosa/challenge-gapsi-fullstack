@@ -38,7 +38,7 @@ public final class Task {
 	private static Task build(String id, String title, String description, boolean completed, Instant createdAt) {
 		String normalizedId = requireText(id, "id");
 		String normalizedTitle = requireText(title, "title");
-		String normalizedDescription = requireText(description, "description");
+		String normalizedDescription = normalizeOptionalText(description);
 		if (createdAt == null) {
 			throw new IllegalArgumentException("createdAt must not be null");
 		}
@@ -50,6 +50,10 @@ public final class Task {
 			throw new IllegalArgumentException(field + " must not be blank");
 		}
 		return value.trim();
+	}
+
+	private static String normalizeOptionalText(String value) {
+		return value == null || value.isBlank() ? "" : value.trim();
 	}
 
 	public String getId() {

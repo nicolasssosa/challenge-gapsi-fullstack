@@ -8,7 +8,6 @@ public record CreateTaskRequest(
 	@Size(max = 120, message = "Title must not exceed 120 characters")
 	String title,
 
-	@NotBlank(message = "Description is required")
 	@Size(max = 500, message = "Description must not exceed 500 characters")
 	String description
 ) {

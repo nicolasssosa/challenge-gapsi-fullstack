@@ -95,10 +95,11 @@ public class FirestoreTaskRepository implements TaskRepository {
 		if (createdAt == null) {
 			throw new PersistenceException("Document is missing createdAt field: " + snapshot.getId(), null);
 		}
+		String description = Optional.ofNullable(snapshot.getString(FIELD_DESCRIPTION)).orElse("");
 		return Task.reconstitute(
 			snapshot.getString(FIELD_ID),
 			snapshot.getString(FIELD_TITLE),
-			snapshot.getString(FIELD_DESCRIPTION),
+			description,
 			Boolean.TRUE.equals(snapshot.getBoolean(FIELD_COMPLETED)),
 			Instant.ofEpochSecond(createdAt.getSeconds(), createdAt.getNanos())
 		);

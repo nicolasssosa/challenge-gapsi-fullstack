@@ -35,9 +35,12 @@ class TaskTest {
 	}
 
 	@Test
-	void shouldRejectBlankDescription() {
-		assertThatThrownBy(() -> Task.create("task-1", "Title", "   ", CREATED_AT))
-			.isInstanceOf(IllegalArgumentException.class);
+	void shouldAllowNullOrBlankDescriptionAndNormalizeToEmpty() {
+		Task nullDescription = Task.create("task-1", "Title", null, CREATED_AT);
+		Task blankDescription = Task.create("task-2", "Title", "   ", CREATED_AT);
+
+		assertThat(nullDescription.getDescription()).isEmpty();
+		assertThat(blankDescription.getDescription()).isEmpty();
 	}
 
 	@Test

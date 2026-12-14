@@ -102,6 +102,33 @@ class TaskControllerTest {
 	}
 
 	@Test
+	void shouldCreateTaskWithEmptyDescription() throws Exception {
+		CreateTaskRequest request = new CreateTaskRequest("Buy milk", "");
+		when(taskService.createTask(any(CreateTaskRequest.class)))
+			.thenReturn(taskResponse("task-1", "Buy milk", false));
+
+		mockMvc.perform(post("/api/v1/tasks")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(request)))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.id").value("task-1"))
+			.andExpect(jsonPath("$.title").value("Buy milk"));
+	}
+
+	@Test
+	void shouldCreateTaskWithOmittedDescription() throws Exception {
+		when(taskService.createTask(any(CreateTaskRequest.class)))
+			.thenReturn(taskResponse("task-1", "Buy milk", false));
+
+		mockMvc.perform(post("/api/v1/tasks")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"title\":\"Buy milk\"}"))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.id").value("task-1"))
+			.andExpect(jsonPath("$.title").value("Buy milk"));
+	}
+
+	@Test
 	void shouldReturnBadRequestWhenCreateTaskPayloadIsInvalid() throws Exception {
 		CreateTaskRequest request = new CreateTaskRequest("  ", "");
 
@@ -112,7 +139,7 @@ class TaskControllerTest {
 			.andExpect(jsonPath("$.status").value(400))
 			.andExpect(jsonPath("$.error").value("Bad Request"))
 			.andExpect(jsonPath("$.fieldErrors.title").value("Title is required"))
-			.andExpect(jsonPath("$.fieldErrors.description").value("Description is required"))
+			.andExpect(jsonPath("$.fieldErrors.description").doesNotExist())
 			.andExpect(jsonPath("$.path").value("/api/v1/tasks"));
 	}
 
