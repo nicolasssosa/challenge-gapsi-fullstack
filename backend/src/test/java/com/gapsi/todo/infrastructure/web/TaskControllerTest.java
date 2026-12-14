@@ -18,6 +18,7 @@ import com.gapsi.todo.application.dto.TaskResponse;
 import com.gapsi.todo.application.dto.UpdateTaskStatusRequest;
 import com.gapsi.todo.application.service.TaskService;
 import com.gapsi.todo.domain.exception.TaskNotFoundException;
+import com.gapsi.todo.infrastructure.persistence.PersistenceException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.List;
@@ -178,6 +179,18 @@ class TaskControllerTest {
 			.andExpect(status().isNotFound())
 			.andExpect(jsonPath("$.status").value(404))
 			.andExpect(jsonPath("$.message").value("Task not found with id: missing"));
+	}
+
+	@Test
+	void shouldReturnServiceUnavailableOnPersistenceException() throws Exception {
+		when(taskService.listTasks()).thenThrow(new PersistenceException("firestore down", new RuntimeException("boom")));
+
+		mockMvc.perform(get("/api/v1/tasks"))
+			.andExpect(status().isServiceUnavailable())
+			.andExpect(jsonPath("$.status").value(503))
+			.andExpect(jsonPath("$.error").value("Service Unavailable"))
+			.andExpect(jsonPath("$.message").value("Storage service temporarily unavailable"))
+			.andExpect(jsonPath("$.path").value("/api/v1/tasks"));
 	}
 
 	@Test

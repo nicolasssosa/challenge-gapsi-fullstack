@@ -1,6 +1,7 @@
 package com.gapsi.todo.infrastructure.web;
 
 import com.gapsi.todo.domain.exception.TaskNotFoundException;
+import com.gapsi.todo.infrastructure.persistence.PersistenceException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -61,6 +62,20 @@ public class GlobalExceptionHandler {
 		return buildResponse(
 			HttpStatus.BAD_REQUEST,
 			"Malformed JSON request",
+			request.getRequestURI(),
+			null
+		);
+	}
+
+	@ExceptionHandler(PersistenceException.class)
+	public ResponseEntity<ApiErrorResponse> handlePersistenceException(
+		PersistenceException exception,
+		HttpServletRequest request
+	) {
+		LOGGER.error("Persistence error while processing request to {}", request.getRequestURI(), exception);
+		return buildResponse(
+			HttpStatus.SERVICE_UNAVAILABLE,
+			"Storage service temporarily unavailable",
 			request.getRequestURI(),
 			null
 		);
