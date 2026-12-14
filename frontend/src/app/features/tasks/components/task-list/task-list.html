@@ -1,0 +1,17 @@
+@if (loading && tasks.length === 0) {
+  <div class="task-list__loading" role="status">Loading tasks...</div>
+} @else if (!loading && tasks.length === 0) {
+  <div class="task-list__empty">
+    <p class="task-list__empty-title">No tasks yet</p>
+    <p class="task-list__empty-text">Add your first task using the form above.</p>
+  </div>
+} @else {
+  <cdk-virtual-scroll-viewport itemSize="112" class="task-viewport">
+    <app-task-item
+      *cdkVirtualFor="let task of tasks; trackBy: trackByTaskId"
+      [task]="task"
+      (toggleStatus)="onToggleStatus($event)"
+      (deleteTask)="onDeleteTask($event)"
+    ></app-task-item>
+  </cdk-virtual-scroll-viewport>
+}

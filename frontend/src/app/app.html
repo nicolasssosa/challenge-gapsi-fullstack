@@ -1,3 +1,40 @@
 <main class="app-shell">
-  <h1>Task Manager</h1>
+  <header class="app-header">
+    <div>
+      <h1 class="app-header__title">Task Manager</h1>
+      <p class="app-header__subtitle">Keep track of what matters.</p>
+    </div>
+    <div class="app-summary">
+      <span class="summary-pill summary-pill--total">Total {{ (taskStore.totalCount$ | async) ?? 0 }}</span>
+      <span class="summary-pill summary-pill--pending">Pending {{ (taskStore.pendingCount$ | async) ?? 0 }}</span>
+      <span class="summary-pill summary-pill--completed">Completed {{ (taskStore.completedCount$ | async) ?? 0 }}</span>
+    </div>
+  </header>
+
+  @if (taskStore.error$ | async; as error) {
+    <section class="error-banner" role="alert">
+      <p class="error-banner__message">{{ error }}</p>
+      <div class="error-banner__actions">
+        <button class="error-banner__retry" type="button" (click)="handleRetry()">Retry</button>
+        <button class="error-banner__dismiss" type="button" (click)="handleDismissError()">Dismiss</button>
+      </div>
+    </section>
+  }
+
+  <section class="app-section">
+    <app-task-form
+      #taskForm
+      [submitting]="(taskStore.submitting$ | async) ?? false"
+      (taskCreate)="handleCreateTask($event, taskForm)"
+    ></app-task-form>
+  </section>
+
+  <section class="app-section">
+    <app-task-list
+      [tasks]="(taskStore.tasks$ | async) ?? []"
+      [loading]="(taskStore.loading$ | async) ?? false"
+      (toggleStatus)="handleToggleTask($event)"
+      (deleteTask)="handleDeleteTask($event)"
+    ></app-task-list>
+  </section>
 </main>

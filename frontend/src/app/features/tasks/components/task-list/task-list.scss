@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.task-viewport {
+  height: 480px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.task-viewport app-task-item {
+  display: block;
+  height: 112px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+.task-list__loading,
+.task-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 200px;
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.task-list__empty-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.task-list__empty-text {
+  margin: 0;
+  font-size: 0.875rem;
+}
