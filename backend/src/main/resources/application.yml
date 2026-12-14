@@ -1,0 +1,21 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: todo-backend
+
+app:
+  storage:
+    type: ${STORAGE_TYPE:in-memory}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  firestore:
+    project-id: ${GCP_PROJECT_ID:}
+    collection: ${FIRESTORE_COLLECTION:tasks}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
