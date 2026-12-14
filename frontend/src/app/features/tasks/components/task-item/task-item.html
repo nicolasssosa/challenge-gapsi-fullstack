@@ -4,6 +4,7 @@
       class="task-item__checkbox"
       type="checkbox"
       [checked]="task.completed"
+      [disabled]="busy"
       [attr.aria-label]="'Cambiar estado de ' + task.title"
       (change)="onToggle()"
     />
@@ -23,5 +24,5 @@
     </div>
   </div>
 
-  <button class="task-item__delete" type="button" (click)="onDelete()">Eliminar</button>
+  <button class="task-item__delete" type="button" [disabled]="busy" (click)="onDelete()">Eliminar</button>
 </article>

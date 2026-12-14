@@ -15,6 +15,7 @@ import { TaskStoreService } from './features/tasks/services/task-store.service';
 })
 export class App implements OnInit {
   readonly taskStore = inject(TaskStoreService);
+  readonly emptyBusySet: ReadonlySet<string> = new Set();
 
   ngOnInit(): void {
     this.taskStore.loadTasks();

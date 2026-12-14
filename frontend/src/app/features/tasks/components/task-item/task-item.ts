@@ -11,6 +11,7 @@ import { Task } from '../../../../core/models/task.model';
 })
 export class TaskItem {
   @Input({ required: true }) task!: Task;
+  @Input() busy = false;
   @Output() toggleStatus = new EventEmitter<Task>();
   @Output() deleteTask = new EventEmitter<string>();
 

@@ -77,6 +77,18 @@ describe('TaskItem', () => {
     expect(element.querySelector('.task-item__description')?.getAttribute('title')).toBe('Two liters');
   });
 
+  it('disables checkbox and delete button when busy', () => {
+    fixture.componentRef.setInput('busy', true);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const checkbox = element.querySelector('.task-item__checkbox') as HTMLInputElement;
+    const button = element.querySelector('.task-item__delete') as HTMLButtonElement;
+
+    expect(checkbox.disabled).toBe(true);
+    expect(button.disabled).toBe(true);
+  });
+
   it('emits deleteTask with the task id when delete is clicked', () => {
     const deleted: string[] = [];
     component.deleteTask.subscribe((id) => deleted.push(id));

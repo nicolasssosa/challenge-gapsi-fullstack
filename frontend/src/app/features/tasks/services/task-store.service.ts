@@ -13,11 +13,13 @@ export class TaskStoreService {
   private readonly loadingSubject = new BehaviorSubject<boolean>(false);
   private readonly submittingSubject = new BehaviorSubject<boolean>(false);
   private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  private readonly busyTaskIdsSubject = new BehaviorSubject<ReadonlySet<string>>(new Set());
 
   readonly tasks$: Observable<Task[]> = this.tasksSubject.asObservable();
   readonly loading$: Observable<boolean> = this.loadingSubject.asObservable();
   readonly submitting$: Observable<boolean> = this.submittingSubject.asObservable();
   readonly error$: Observable<string | null> = this.errorSubject.asObservable();
+  readonly busyTaskIds$: Observable<ReadonlySet<string>> = this.busyTaskIdsSubject.asObservable();
 
   readonly totalCount$: Observable<number> = this.tasks$.pipe(
     map((tasks) => tasks.length),
@@ -65,10 +67,16 @@ export class TaskStoreService {
   }
 
   toggleTaskStatus(task: Task): void {
+    if (this.busyTaskIdsSubject.value.has(task.id)) {
+      return;
+    }
+
     this.errorSubject.next(null);
+    this.markTaskBusy(task.id);
 
     this.taskApiService
       .updateTaskStatus(task.id, { completed: !task.completed })
+      .pipe(finalize(() => this.unmarkTaskBusy(task.id)))
       .subscribe({
         next: (updatedTask) => {
           const tasks = this.tasksSubject.value.map((currentTask) =>
@@ -83,21 +91,41 @@ export class TaskStoreService {
   }
 
   deleteTask(id: string): void {
-    this.errorSubject.next(null);
+    if (this.busyTaskIdsSubject.value.has(id)) {
+      return;
+    }
 
-    this.taskApiService.deleteTask(id).subscribe({
-      next: () => {
-        const tasks = this.tasksSubject.value.filter((task) => task.id !== id);
-        this.tasksSubject.next(tasks);
-      },
-      error: (error: unknown) => {
-        this.errorSubject.next(this.extractErrorMessage(error));
-      },
-    });
+    this.errorSubject.next(null);
+    this.markTaskBusy(id);
+
+    this.taskApiService
+      .deleteTask(id)
+      .pipe(finalize(() => this.unmarkTaskBusy(id)))
+      .subscribe({
+        next: () => {
+          const tasks = this.tasksSubject.value.filter((task) => task.id !== id);
+          this.tasksSubject.next(tasks);
+        },
+        error: (error: unknown) => {
+          this.errorSubject.next(this.extractErrorMessage(error));
+        },
+      });
   }
 
   clearError(): void {
     this.errorSubject.next(null);
+  }
+
+  private markTaskBusy(id: string): void {
+    const nextBusyTaskIds = new Set(this.busyTaskIdsSubject.value);
+    nextBusyTaskIds.add(id);
+    this.busyTaskIdsSubject.next(nextBusyTaskIds);
+  }
+
+  private unmarkTaskBusy(id: string): void {
+    const nextBusyTaskIds = new Set(this.busyTaskIdsSubject.value);
+    nextBusyTaskIds.delete(id);
+    this.busyTaskIdsSubject.next(nextBusyTaskIds);
   }
 
   private extractErrorMessage(error: unknown): string {

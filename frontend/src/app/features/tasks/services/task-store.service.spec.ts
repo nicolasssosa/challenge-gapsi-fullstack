@@ -215,6 +215,54 @@ describe('TaskStoreService', () => {
     expect(syncValue(service.tasks$)).toEqual([firstTask, secondTask]);
   });
 
+  it('ignores a duplicate delete while pending and marks the task busy until completion', () => {
+    service.loadTasks();
+    httpTesting.expectOne(baseUrl).flush([firstTask, secondTask]);
+
+    service.deleteTask('task-1');
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(true);
+
+    service.deleteTask('task-1');
+    const request = httpTesting.expectOne(`${baseUrl}/task-1`);
+    request.flush(null);
+
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(false);
+    expect(syncValue(service.tasks$)).toEqual([secondTask]);
+  });
+
+  it('unmarks a task as busy when delete fails', () => {
+    service.loadTasks();
+    httpTesting.expectOne(baseUrl).flush([firstTask]);
+
+    service.deleteTask('task-1');
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(true);
+
+    httpTesting
+      .expectOne(`${baseUrl}/task-1`)
+      .flush(
+        { timestamp: '', status: 500, error: 'Error', message: 'Delete failed', path: '' },
+        { status: 500, statusText: 'Server Error' },
+      );
+
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(false);
+    expect(syncValue(service.error$)).toBe('Delete failed');
+  });
+
+  it('ignores a duplicate toggle while pending and marks the task busy until completion', () => {
+    service.loadTasks();
+    httpTesting.expectOne(baseUrl).flush([firstTask, secondTask]);
+
+    service.toggleTaskStatus(firstTask);
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(true);
+
+    service.toggleTaskStatus(firstTask);
+    const request = httpTesting.expectOne(`${baseUrl}/task-1/status`);
+    request.flush({ ...firstTask, completed: true });
+
+    expect(syncValue(service.busyTaskIds$).has('task-1')).toBe(false);
+    expect(syncValue(service.tasks$)).toEqual([{ ...firstTask, completed: true }, secondTask]);
+  });
+
   it('clears the current error', () => {
     service.loadTasks();
     httpTesting

@@ -10,6 +10,7 @@
     <app-task-item
       *cdkVirtualFor="let task of tasks; trackBy: trackByTaskId"
       [task]="task"
+      [busy]="busyTaskIds.has(task.id)"
       (toggleStatus)="onToggleStatus($event)"
       (deleteTask)="onDeleteTask($event)"
     ></app-task-item>

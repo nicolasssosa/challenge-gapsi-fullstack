@@ -14,6 +14,7 @@ import { TaskItem } from '../task-item/task-item';
 export class TaskList {
   @Input() tasks: Task[] = [];
   @Input() loading = false;
+  @Input() busyTaskIds: ReadonlySet<string> = new Set();
   @Output() toggleStatus = new EventEmitter<Task>();
   @Output() deleteTask = new EventEmitter<string>();
 

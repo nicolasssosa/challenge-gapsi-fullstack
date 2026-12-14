@@ -33,6 +33,7 @@
     <app-task-list
       [tasks]="(taskStore.tasks$ | async) ?? []"
       [loading]="(taskStore.loading$ | async) ?? false"
+      [busyTaskIds]="(taskStore.busyTaskIds$ | async) ?? emptyBusySet"
       (toggleStatus)="handleToggleTask($event)"
       (deleteTask)="handleDeleteTask($event)"
     ></app-task-list>

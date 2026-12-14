@@ -29,8 +29,10 @@ class MockTaskStoreService {
   readonly loadingSubject = new BehaviorSubject<boolean>(false);
   readonly submittingSubject = new BehaviorSubject<boolean>(false);
   readonly errorSubject = new BehaviorSubject<string | null>(null);
+  readonly busyTaskIdsSubject = new BehaviorSubject<ReadonlySet<string>>(new Set());
 
   readonly tasks$ = this.tasksSubject.asObservable();
+  readonly busyTaskIds$ = this.busyTaskIdsSubject.asObservable();
   readonly loading$ = this.loadingSubject.asObservable();
   readonly submitting$ = this.submittingSubject.asObservable();
   readonly error$ = this.errorSubject.asObservable();
