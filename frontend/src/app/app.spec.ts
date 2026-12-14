@@ -73,12 +73,12 @@ describe('App', () => {
 
   it('renders the header and summary pills', () => {
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('h1')?.textContent).toContain('Task Manager');
+    expect(element.querySelector('h1')?.textContent).toContain('Gestor de Tareas');
 
     const pills = Array.from(element.querySelectorAll('.summary-pill')).map((pill) =>
       pill.textContent?.replace(/\s+/g, ' ').trim(),
     );
-    expect(pills).toEqual(['Total 2', 'Pending 1', 'Completed 1']);
+    expect(pills).toEqual(['Total 2', 'Pendientes 1', 'Completadas 1']);
   });
 
   it('shows the error banner and retries via loadTasks', () => {

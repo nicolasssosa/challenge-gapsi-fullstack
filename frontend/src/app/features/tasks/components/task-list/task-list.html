@@ -1,9 +1,9 @@
 @if (loading && tasks.length === 0) {
-  <div class="task-list__loading" role="status">Loading tasks...</div>
+  <div class="task-list__loading" role="status">Cargando tareas...</div>
 } @else if (!loading && tasks.length === 0) {
   <div class="task-list__empty">
-    <p class="task-list__empty-title">No tasks yet</p>
-    <p class="task-list__empty-text">Add your first task using the form above.</p>
+    <p class="task-list__empty-title">No hay tareas todavía</p>
+    <p class="task-list__empty-text">Agrega tu primera tarea usando el formulario de arriba.</p>
   </div>
 } @else {
   <cdk-virtual-scroll-viewport itemSize="112" class="task-viewport">

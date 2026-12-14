@@ -35,7 +35,7 @@ export class TaskForm {
 
   readonly form = this.formBuilder.group({
     title: ['', [Validators.required, nonBlankValidator, Validators.maxLength(120)]],
-    description: ['', [Validators.required, nonBlankValidator, Validators.maxLength(500)]],
+    description: ['', [Validators.maxLength(500)]],
   });
 
   onSubmit(): void {

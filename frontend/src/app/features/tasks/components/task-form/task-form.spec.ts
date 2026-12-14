@@ -39,11 +39,11 @@ describe('TaskForm', () => {
     submitForm();
 
     const errors = fixture.nativeElement.querySelectorAll('.task-form__error');
-    expect(errors.length).toBe(2);
+    expect(errors.length).toBe(1);
     expect(emitted).toEqual([]);
   });
 
-  it('shows validation errors and does not emit when inputs are whitespace only', () => {
+  it('shows validation errors and does not emit when title is whitespace only', () => {
     const emitted: CreateTaskPayload[] = [];
     component.taskCreate.subscribe((payload) => emitted.push(payload));
 
@@ -53,7 +53,7 @@ describe('TaskForm', () => {
     submitForm();
 
     const errors = fixture.nativeElement.querySelectorAll('.task-form__error');
-    expect(errors.length).toBe(2);
+    expect(errors.length).toBe(1);
     expect(emitted).toEqual([]);
   });
 
@@ -67,6 +67,17 @@ describe('TaskForm', () => {
     submitForm();
 
     expect(emitted).toEqual([{ title: 'Buy milk', description: 'Two liters' }]);
+  });
+
+  it('emits an empty description when it is omitted', () => {
+    const emitted: CreateTaskPayload[] = [];
+    component.taskCreate.subscribe((payload) => emitted.push(payload));
+
+    setInputValue('input[formcontrolname="title"]', '  Buy milk  ');
+    fixture.detectChanges();
+    submitForm();
+
+    expect(emitted).toEqual([{ title: 'Buy milk', description: '' }]);
   });
 
   it('rejects values above the maximum length', () => {

@@ -99,6 +99,12 @@
   background: #fee2e2;
 }
 
+.task-item__checkbox:focus-visible,
+.task-item__delete:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
 .task-item--completed .task-item__title,
 .task-item--completed .task-item__description {
   text-decoration: line-through;

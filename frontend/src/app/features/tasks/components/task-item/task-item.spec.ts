@@ -34,6 +34,16 @@ describe('TaskItem', () => {
     expect(element.querySelector('.task-item__description')?.textContent).toContain('Two liters');
     expect(element.querySelector('.task-item__date')?.textContent).toContain('02-jan-26');
     expect(element.querySelector('.task-item__time')?.textContent).toContain('10:30');
+    expect(element.querySelector('.task-item__checkbox')?.getAttribute('aria-label')).toBe('Cambiar estado de Buy milk');
+    expect(element.querySelector('.task-item__delete')?.textContent).toContain('Eliminar');
+  });
+
+  it('does not render the description element when description is empty', () => {
+    fixture.componentRef.setInput('task', { ...baseTask, description: '' });
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.task-item__description')).toBeNull();
   });
 
   it('applies completed class when task is completed', () => {
@@ -59,6 +69,12 @@ describe('TaskItem', () => {
     fixture.detectChanges();
 
     expect(toggled).toEqual([baseTask]);
+  });
+
+  it('exposes full text through title tooltips', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.task-item__title')?.getAttribute('title')).toBe('Buy milk');
+    expect(element.querySelector('.task-item__description')?.getAttribute('title')).toBe('Two liters');
   });
 
   it('emits deleteTask with the task id when delete is clicked', () => {

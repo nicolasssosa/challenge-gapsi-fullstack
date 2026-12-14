@@ -13,7 +13,7 @@ export const httpErrorInterceptor: HttpInterceptorFn = (request, next) =>
           return throwError(
             () =>
               new AppHttpError(
-                'Unable to reach the server. Please check your connection.',
+                'No se pudo conectar con el servidor. Verifica tu conexión.',
                 0,
               ),
           );
@@ -33,7 +33,7 @@ export const httpErrorInterceptor: HttpInterceptorFn = (request, next) =>
         }
 
         return throwError(
-          () => new AppHttpError('An unexpected error occurred.', error.status),
+          () => new AppHttpError('Ocurrió un error inesperado.', error.status),
         );
       }
 

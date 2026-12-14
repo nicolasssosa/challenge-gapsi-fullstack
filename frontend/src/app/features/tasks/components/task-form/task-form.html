@@ -1,44 +1,42 @@
 <form class="task-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
   <div class="task-form__field">
-    <label class="task-form__label" for="task-title">Title</label>
+    <label class="task-form__label" for="task-title">Título</label>
     <input
       id="task-title"
       class="task-form__input"
       type="text"
       formControlName="title"
-      placeholder="What needs to be done?"
+      placeholder="¿Qué necesitas hacer?"
       maxlength="120"
       autocomplete="off"
     />
     @if (form.controls.title.touched || submitted()) {
       @if (form.controls.title.hasError('required') || form.controls.title.hasError('blank')) {
-        <p class="task-form__error">Title is required.</p>
+        <p class="task-form__error">El título es obligatorio.</p>
       } @else if (form.controls.title.hasError('maxlength')) {
-        <p class="task-form__error">Title must be 120 characters or fewer.</p>
+        <p class="task-form__error">El título no debe superar 120 caracteres.</p>
       }
     }
   </div>
 
   <div class="task-form__field">
-    <label class="task-form__label" for="task-description">Description</label>
+    <label class="task-form__label" for="task-description">Descripción (opcional)</label>
     <textarea
       id="task-description"
       class="task-form__input task-form__textarea"
       formControlName="description"
-      placeholder="Add a few details..."
+      placeholder="Agrega algunos detalles..."
       maxlength="500"
       rows="3"
     ></textarea>
     @if (form.controls.description.touched || submitted()) {
-      @if (form.controls.description.hasError('required') || form.controls.description.hasError('blank')) {
-        <p class="task-form__error">Description is required.</p>
-      } @else if (form.controls.description.hasError('maxlength')) {
-        <p class="task-form__error">Description must be 500 characters or fewer.</p>
+      @if (form.controls.description.hasError('maxlength')) {
+        <p class="task-form__error">La descripción no debe superar 500 caracteres.</p>
       }
     }
   </div>
 
   <button class="task-form__submit" type="submit" [disabled]="submitting">
-    {{ submitting ? 'Adding...' : 'Add Task' }}
+    {{ submitting ? 'Agregando...' : 'Agregar tarea' }}
   </button>
 </form>

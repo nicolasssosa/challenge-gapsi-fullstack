@@ -105,6 +105,6 @@ export class TaskStoreService {
       return error.message;
     }
 
-    return 'An unexpected error occurred.';
+    return 'Ocurrió un error inesperado.';
   }
 }

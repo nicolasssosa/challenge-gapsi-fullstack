@@ -39,7 +39,7 @@ describe('httpErrorInterceptor', () => {
 
     expect(caught).toBeInstanceOf(AppHttpError);
     expect((caught as AppHttpError).message).toBe(
-      'Unable to reach the server. Please check your connection.',
+      'No se pudo conectar con el servidor. Verifica tu conexión.',
     );
     expect((caught as AppHttpError).status).toBe(0);
     expect((caught as AppHttpError).fieldErrors).toBeNull();
@@ -86,7 +86,7 @@ describe('httpErrorInterceptor', () => {
     request.flush('failure', { status: 500, statusText: 'Server Error' });
 
     expect(caught).toBeInstanceOf(AppHttpError);
-    expect((caught as AppHttpError).message).toBe('An unexpected error occurred.');
+    expect((caught as AppHttpError).message).toBe('Ocurrió un error inesperado.');
     expect((caught as AppHttpError).status).toBe(500);
     expect((caught as AppHttpError).fieldErrors).toBeNull();
   });

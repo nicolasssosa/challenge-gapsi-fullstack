@@ -4,22 +4,24 @@
       class="task-item__checkbox"
       type="checkbox"
       [checked]="task.completed"
-      [attr.aria-label]="'Toggle status for ' + task.title"
+      [attr.aria-label]="'Cambiar estado de ' + task.title"
       (change)="onToggle()"
     />
   </div>
 
   <div class="task-item__body">
     <div class="task-item__header">
-      <h3 class="task-item__title">{{ task.title }}</h3>
+      <h3 class="task-item__title" [title]="task.title">{{ task.title }}</h3>
       <span class="task-item__id">{{ task.id }}</span>
     </div>
-    <p class="task-item__description">{{ task.description }}</p>
+    @if (task.description) {
+      <p class="task-item__description" [title]="task.description">{{ task.description }}</p>
+    }
     <div class="task-item__meta">
       <span class="task-item__date">{{ task.createdDate }}</span>
       <span class="task-item__time">{{ task.createdTime }}</span>
     </div>
   </div>
 
-  <button class="task-item__delete" type="button" (click)="onDelete()">Delete</button>
+  <button class="task-item__delete" type="button" (click)="onDelete()">Eliminar</button>
 </article>
