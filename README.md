@@ -1,6 +1,12 @@
 # Gapsi To-Do Fullstack
 
-Aplicación de gestión de tareas (to-do) compuesta por un backend REST en Spring Boot y un frontend SPA en Angular. El backend persiste en memoria para desarrollo local y en Google Firestore para producción, y está preparado para desplegarse en Cloud Run con el frontend servido desde Firebase Hosting.
+Aplicación de gestión de tareas (to-do) compuesta por un backend REST en Spring Boot y un frontend SPA en Angular. El backend persiste en memoria para desarrollo local y en Google Firestore para producción, desplegado en Cloud Run con el frontend servido desde Firebase Hosting.
+
+## URLs desplegadas
+
+- **Frontend (Firebase Hosting)**: https://gapsi-todo-fullstack-cc019.web.app
+- **Backend API (Cloud Run + Firestore)**: https://todo-backend-591956036054.us-central1.run.app
+- **Health Check**: https://todo-backend-591956036054.us-central1.run.app/actuator/health
 
 ## Stack tecnológico
 
